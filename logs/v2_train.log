@@ -1,0 +1,47 @@
+===== Type-7 v2 =====
+训练 5000 张, 验证 2495 张, bs=16, lr=0.0002, epochs=20
+epoch 001/20  train=0.20557  val=0.19995  *  49.4s
+epoch 002/20  train=0.16115  val=0.17404  *  48.8s
+epoch 003/20  train=0.15438  val=0.17375  *  49.0s
+epoch 004/20  train=0.15301  val=0.16593  *  49.0s
+epoch 005/20  train=0.14851  val=0.16393  *  49.0s
+epoch 006/20  train=0.14725  val=0.16703     48.9s
+epoch 007/20  train=0.14528  val=0.16274  *  49.0s
+epoch 008/20  train=0.14473  val=0.15818  *  49.0s
+epoch 009/20  train=0.14245  val=0.16608     49.0s
+epoch 010/20  train=0.14148  val=0.15351  *  49.0s
+epoch 011/20  train=0.14003  val=0.15703     49.0s
+epoch 012/20  train=0.13780  val=0.15250  *  49.0s
+epoch 013/20  train=0.13830  val=0.16268     49.0s
+epoch 014/20  train=0.13794  val=0.15110  *  49.0s
+epoch 015/20  train=0.13640  val=0.14670  *  49.0s
+epoch 016/20  train=0.13713  val=0.15329     48.9s
+epoch 017/20  train=0.13460  val=0.15241     48.9s
+epoch 018/20  train=0.13406  val=0.16579     48.7s
+epoch 019/20  train=0.13350  val=0.14627  *  48.6s
+epoch 020/20  train=0.13169  val=0.14256  *  48.6s
+权重: D:\DevEnv\Runs\checkpoints\type_7_v2\best.pth
+===== Type-9 v2 =====
+训练 5000 张, 验证 2495 张, bs=16, lr=0.0002, epochs=20
+epoch 001/20  train=0.28088  val=0.25077  *  49.0s
+epoch 002/20  train=0.22097  val=0.24696  *  48.4s
+epoch 003/20  train=0.20672  val=0.21921  *  48.5s
+epoch 004/20  train=0.19969  val=0.21604  *  48.5s
+epoch 005/20  train=0.19659  val=0.22307     48.4s
+epoch 006/20  train=0.19362  val=0.20767  *  48.5s
+epoch 007/20  train=0.19146  val=0.21234     48.5s
+epoch 008/20  train=0.18935  val=0.21299     48.5s
+epoch 009/20  train=0.18825  val=0.20439  *  48.5s
+epoch 010/20  train=0.18753  val=0.20812     61.2s
+epoch 011/20  train=0.18451  val=0.20309  *  48.6s
+epoch 012/20  train=0.18516  val=0.20434     48.6s
+epoch 013/20  train=0.18428  val=0.22566     48.6s
+epoch 014/20  train=0.18223  val=0.20302  *  48.6s
+epoch 015/20  train=0.18137  val=0.20081  *  48.6s
+epoch 016/20  train=0.18188  val=0.19529  *  48.5s
+epoch 017/20  train=0.17947  val=0.19822     48.5s
+epoch 018/20  train=0.18012  val=0.19903     48.5s
+epoch 019/20  train=0.17916  val=0.20902     48.5s
+epoch 020/20  train=0.17787  val=0.19560     48.5s
+权重: D:\DevEnv\Runs\checkpoints\type_9_v2\best.pth
+ALL_DONE

@@ -1,0 +1,13 @@
+NYU-v2: 1449 张, images=(1449, 3, 640, 480), depths=(1449, 640, 480)
+[v2 I] train=5000 val=2495 用时 137s -> D:\DevEnv\Datasets\synthetic_v2\I
+NYU-v2: 1449 张, images=(1449, 3, 640, 480), depths=(1449, 640, 480)
+[v2 II] train=5000 val=2495 用时 132s -> D:\DevEnv\Datasets\synthetic_v2\II
+NYU-v2: 1449 张, images=(1449, 3, 640, 480), depths=(1449, 640, 480)
+[v2 III] train=5000 val=2495 用时 128s -> D:\DevEnv\Datasets\synthetic_v2\III
+NYU-v2: 1449 张, images=(1449, 3, 640, 480), depths=(1449, 640, 480)
+[v2 1] train=5000 val=2495 用时 131s -> D:\DevEnv\Datasets\synthetic_v2\1
+NYU-v2: 1449 张, images=(1449, 3, 640, 480), depths=(1449, 640, 480)
+[v2 3] train=5000 val=2495 用时 128s -> D:\DevEnv\Datasets\synthetic_v2\3
+NYU-v2: 1449 张, images=(1449, 3, 640, 480), depths=(1449, 640, 480)
+[v2 5] train=5000 val=2495 用时 129s -> D:\DevEnv\Datasets\synthetic_v2\5
+SYNTH_V2_REST_DONE

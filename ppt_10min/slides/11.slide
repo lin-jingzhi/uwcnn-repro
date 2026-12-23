@@ -1,0 +1,59 @@
+<Slide
+  notes={`再往前看，三条线。数据线：微调只是第一步，以后换 LSUI 四千对、UIEB 六十张无参考挑战集，甚至真实视频，看换了数据集还稳不稳。模型线：把八选一，加上残差门控，一起蒸馏成一个带类型条件的小网络，再剪枝量化，压到手机实时。评测线：固定原分辨率口径，按类型和退化档位报负增益率，补物理量解释和主观打分，让指标不打架。这些做完，才从「看清边界」走到「往前走一步」。谢谢。`}
+  style={{ width: 1280, height: 720, padding: '56px 64px 52px 64px', backgroundColor: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', color: '#1F2A2E' }}
+>
+  <Box style={{ display: 'flex', flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Text style={{ fontSize: 14, color: '#5F7076', letterSpacing: 1.5 }}>展望</Text>
+    <Text style={{ marginTop: 12, fontSize: 36, fontWeight: 700, lineHeight: 1.3 }}>
+      展望：数据、模型、评测，三条线把这次的缺口补上
+    </Text>
+
+    <Box style={{ display: 'flex', flexDirection: 'row', gap: 28, marginTop: 24 }}>
+      <Box style={{ display: 'flex', flexDirection: 'column', flex: 1, borderTop: '2px solid #1F6F7E', paddingTop: 14 }}>
+        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'baseline', gap: 10 }}>
+          <Text style={{ fontSize: 30, fontWeight: 700, lineHeight: 1.2, color: '#1F6F7E' }}>01</Text>
+          <Text style={{ fontSize: 13.5, color: '#5F7076', letterSpacing: 1 }}>数据线 · 约 1 个月</Text>
+        </Box>
+        <Text style={{ marginTop: 8, fontSize: 23, fontWeight: 700, lineHeight: 1.35 }}>从微调一个模型，<br/>到换数据集也不掉点</Text>
+        <Text style={{ marginTop: 8, fontSize: 14, lineHeight: 1.55, color: '#5F7076' }}>由来：UIEB 只有 890 对；换域、换设备、换水体都没测过</Text>
+        <Text style={{ marginTop: 12, fontSize: 16, lineHeight: 1.55, color: "#33474D" }}>· 微调后先体检：UIEB 调、LSUI 直接测</Text>
+        <Text style={{ marginTop: 6, fontSize: 16, lineHeight: 1.55, color: "#33474D" }}>· 域适应 / 伪标签自训练；加无参考 60 张与真实视频</Text>
+        <Text style={{ marginTop: 6, fontSize: 16, lineHeight: 1.55, color: "#33474D" }}>· 合成参数按真实衰减系数重标定</Text>
+        <Text style={{ marginTop: 14, fontSize: 15.5, fontWeight: 700, lineHeight: 1.5, color: '#1F6F7E' }}>看什么：keep PSNR / SSIM 翻过原图，换集掉点 ≤ 1 dB</Text>
+      </Box>
+      <Box style={{ display: 'flex', flexDirection: 'column', flex: 1, borderTop: '2px solid #1F6F7E', paddingTop: 14 }}>
+        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'baseline', gap: 10 }}>
+          <Text style={{ fontSize: 30, fontWeight: 700, lineHeight: 1.2, color: '#1F6F7E' }}>02</Text>
+          <Text style={{ fontSize: 13.5, color: '#5F7076', letterSpacing: 1 }}>模型线 · 约 1 个月</Text>
+        </Box>
+        <Text style={{ marginTop: 8, fontSize: 23, fontWeight: 700, lineHeight: 1.35 }}>从 8 选 1 + 门控，<br/>到 1 个带条件的小网络</Text>
+        <Text style={{ marginTop: 8, fontSize: 14, lineHeight: 1.55, color: '#5F7076' }}>由来：8 份权重、错配 −16.5 dB；清晰图 20.3% 负增益</Text>
+        <Text style={{ marginTop: 12, fontSize: 16, lineHeight: 1.55, color: "#33474D" }}>· 类型条件 + 残差门控装进一个网络，蒸馏自 8 个模型</Text>
+        <Text style={{ marginTop: 6, fontSize: 16, lineHeight: 1.55, color: "#33474D" }}>· 剪枝 + 量化：目标 2K 实时、手机端能跑</Text>
+        <Text style={{ marginTop: 6, fontSize: 16, lineHeight: 1.55, color: "#33474D" }}>· 门控系数可读：顺带回答「该不该修」</Text>
+        <Text style={{ marginTop: 14, fontSize: 15.5, fontWeight: 700, lineHeight: 1.5, color: '#1F6F7E' }}>看什么：单模型接近 8 个模型各自成绩，参数仍 4 万级</Text>
+      </Box>
+      <Box style={{ display: 'flex', flexDirection: 'column', flex: 1, borderTop: '2px solid #1F6F7E', paddingTop: 14 }}>
+        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'baseline', gap: 10 }}>
+          <Text style={{ fontSize: 30, fontWeight: 700, lineHeight: 1.2, color: '#1F6F7E' }}>03</Text>
+          <Text style={{ fontSize: 13.5, color: '#5F7076', letterSpacing: 1 }}>评测线 · 约 3 周</Text>
+        </Box>
+        <Text style={{ marginTop: 8, fontSize: 23, fontWeight: 700, lineHeight: 1.35 }}>从只看均值，<br/>到按类型 × 档位报负增益率</Text>
+        <Text style={{ marginTop: 8, fontSize: 14, lineHeight: 1.55, color: '#5F7076' }}>由来：UIQM / UCIQE 被过饱和刷高；均值掩盖了 20.3% 的坏档</Text>
+        <Text style={{ marginTop: 12, fontSize: 16, lineHeight: 1.55, color: "#33474D" }}>· 固定 keep 口径；按类型 × 输入 PSNR 档位报负增益率</Text>
+        <Text style={{ marginTop: 6, fontSize: 16, lineHeight: 1.55, color: "#33474D" }}>· 补物理量（衰减系数、背景光）与主观打分</Text>
+        <Text style={{ marginTop: 6, fontSize: 16, lineHeight: 1.55, color: "#33474D" }}>· 公开逐图明细，别人能复核</Text>
+        <Text style={{ marginTop: 14, fontSize: 15.5, fontWeight: 700, lineHeight: 1.5, color: '#1F6F7E' }}>看什么：≥ 25 dB 档负增益率压到个位数，指标不再打架</Text>
+      </Box>
+    </Box>
+
+    <Box style={{ flex: 1 }} />
+
+    <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: '#EEF5F5', padding: '13px 24px', borderRadius: 6 }}>
+      <Text style={{ fontSize: 18, lineHeight: 1.5, color: '#1F2A2E' }}>
+        更远的：视频逐帧一致 · 跨设备域（手机 / 机器人）· 下游检测分割跟着受益 —— 都长在这三条线之上。
+      </Text>
+      <Text style={{ fontSize: 14, color: '#5F7076' }}>11 / 11</Text>
+    </Box>
+  </Box>
+</Slide>

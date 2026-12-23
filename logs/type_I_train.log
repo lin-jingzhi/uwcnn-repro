@@ -1,0 +1,27 @@
+device: cuda  NVIDIA GeForce RTX 4070
+参数量: 39972
+加载数据: D:\DevEnv\Datasets\synthetic\I  (preload=True)
+训练 5000 张, 验证 2495 张, bs=16, lr=0.0002, epochs=20
+--------------------------------------------------------------
+epoch 001/20  train=0.08925  val=0.07269  *  51.2s
+epoch 002/20  train=0.05773  val=0.06376  *  50.8s
+epoch 003/20  train=0.05311  val=0.05810  *  51.6s
+epoch 004/20  train=0.04925  val=0.05215  *  51.7s
+epoch 005/20  train=0.04626  val=0.05509     52.0s
+epoch 006/20  train=0.04330  val=0.04994  *  53.1s
+epoch 007/20  train=0.04233  val=0.04779  *  51.4s
+epoch 008/20  train=0.04047  val=0.04893     51.9s
+epoch 009/20  train=0.03957  val=0.04468  *  51.4s
+epoch 010/20  train=0.04003  val=0.04405  *  51.3s
+epoch 011/20  train=0.03775  val=0.04240  *  51.5s
+epoch 012/20  train=0.03710  val=0.04145  *  52.5s
+epoch 013/20  train=0.03614  val=0.04409     51.3s
+epoch 014/20  train=0.03584  val=0.04226     52.4s
+epoch 015/20  train=0.03566  val=0.04112  *  51.5s
+epoch 016/20  train=0.03502  val=0.04102  *  51.3s
+epoch 017/20  train=0.03422  val=0.03890  *  51.4s
+epoch 018/20  train=0.03364  val=0.03739  *  51.4s
+epoch 019/20  train=0.03248  val=0.03764     51.2s
+epoch 020/20  train=0.03236  val=0.03863     51.2s
+训练结束，最佳验证 loss: 0.037387
+权重: D:\DevEnv\Runs\checkpoints\type_I\best.pth

@@ -1,0 +1,53 @@
+<Slide
+  notes={`第一个测试，换一种水体。8 个模型跑 8 类验证集，行是测试水体，列是模型训练水体，（指热力图对角线）橙框是对角线。每一类最高都是同类模型，8 类全对；错配要看方向——清水模型修浑水，Type-I 修 Type-9 只有 8.49，原图 8.25，等于没修；反过来 Type-9 模型修 Type-I 只有 15.15，同类 31.66，掉 16.5 dB，颜色毁掉；相邻水体互换只掉 0.3 dB 以内。所以不知道类型时，宁可挑偏清的模型。`}
+  style={{ width: 1280, height: 720, padding: '56px 64px 52px 64px', backgroundColor: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', color: '#1F2A2E' }}
+>
+  <Box style={{ display: 'flex', flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Text style={{ fontSize: 14, color: '#5F7076', letterSpacing: 1.5 }}>越界 01 · 换水体</Text>
+    <Text style={{ marginTop: 12, fontSize: 36, fontWeight: 700, lineHeight: 1.3 }}>
+      如果水不一样：同类模型 <span style={{ color: '#1F6F7E' }}>8/8</span> 最优，选错方向代价 <span style={{ color: '#C25A2B' }}>16.5 dB</span>
+    </Text>
+
+    <Box style={{ display: 'flex', flexDirection: 'row', gap: 54, marginTop: 14 }}>
+      <Image src="assets/s6_matrix.png" style={{ width: 530, height: 456 }} />
+      <Box style={{ display: 'flex', flexDirection: 'column', flex: 1, paddingTop: 6 }}>
+        <Text style={{ fontSize: 17, lineHeight: 1.6, color: '#5F7076' }}>
+          行是测试水体，列是模型训练水体；橙框是对角线，即同类模型。数值为增强 PSNR（dB），每格 2495 张。
+        </Text>
+
+        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', gap: 18, marginTop: 26 }}>
+          <Text style={{ width: 132, fontSize: 44, fontWeight: 700, lineHeight: 1.15, color: '#1F6F7E' }}>8/8</Text>
+          <Text style={{ flex: 1, fontSize: 18, lineHeight: 1.6, color: '#1F2A2E' }}>
+            每一类上分数最高的都是同类模型；对角均值 25.4 dB，非对角 18.5 dB。
+          </Text>
+        </Box>
+
+        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', gap: 18, marginTop: 22 }}>
+          <Text style={{ width: 132, fontSize: 44, fontWeight: 700, lineHeight: 1.15, color: '#1F2A2E' }}>8.49</Text>
+          <Text style={{ flex: 1, fontSize: 18, lineHeight: 1.6, color: '#1F2A2E' }}>
+            清水模型修浑水：Type-I 模型修 Type-9，原图本身 8.25 dB——几乎没修。
+          </Text>
+        </Box>
+
+        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', gap: 18, marginTop: 22 }}>
+          <Text style={{ width: 132, fontSize: 44, fontWeight: 700, lineHeight: 1.15, color: '#C25A2B' }}>−16.5</Text>
+          <Text style={{ flex: 1, fontSize: 18, lineHeight: 1.6, color: '#1F2A2E' }}>
+            dB：浑水模型修清水，Type-9 模型修 Type-I 只有 15.15，同类 31.66，颜色被修坏。
+          </Text>
+        </Box>
+
+        <Box style={{ flex: 1 }} />
+        <Text style={{ fontSize: 19, fontWeight: 700, lineHeight: 1.5, color: '#1F2A2E' }}>
+          不知道水体类型时：宁可挑偏清的模型；相邻水体（III 与 1）互换只掉 0.3 dB 以内。
+        </Text>
+      </Box>
+    </Box>
+
+    <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', marginTop: 10 }}>
+      <Text style={{ fontSize: 15, lineHeight: 1.5, color: '#5F7076' }}>
+        8 个 v2 模型 × 8 类验证集，共 159,680 次前向；Type-IA / IB 未做 v2，不在矩阵内。
+      </Text>
+      <Text style={{ fontSize: 14, color: '#5F7076' }}>06 / 11</Text>
+    </Box>
+  </Box>
+</Slide>

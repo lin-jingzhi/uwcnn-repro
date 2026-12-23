@@ -1,0 +1,30 @@
+<Slide
+  notes={`先说论文。水下照片又蓝又绿又糊，是光在水里被一路筛：红光掉得最快，蓝绿扛得久，越深越浑剩得越少。论文把它写成一个很简单的式子：水下图等于清晰图乘透光率，再加水的颜色乘一减透光率。有了它，拿深度图就能批量造出配对；网络学的就是把水下图变回清晰图。（指下方三张图）拿 Type-9 举例：左边输入，中间输出，右边清晰真值。`}
+  style={{ width: 1280, height: 720, padding: '56px 64px 52px 64px', backgroundColor: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', color: '#1F2A2E' }}
+>
+  <Box style={{ display: 'flex', flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Text style={{ fontSize: 14, color: '#5F7076', letterSpacing: 1.5 }}>复现 · 论文的解法</Text>
+    <Text style={{ marginTop: 12, fontSize: 36, fontWeight: 700, lineHeight: 1.3 }}>论文的解法：用成像公式造题，让网络学「修正量」</Text>
+
+    <Box style={{ display: 'flex', flexDirection: 'column', marginTop: 26 }}>
+      <Text style={{ fontSize: 30, fontWeight: 700, lineHeight: 1.3 }}>
+        水下图 = 清晰图 × <span style={{ color: '#1F6F7E' }}>透光率</span> + <span style={{ color: '#C25A2B' }}>水色</span> ×（1 − 透光率）
+      </Text>
+      <Text style={{ marginTop: 8, fontSize: 18, color: '#5F7076', lineHeight: 1.5 }}>
+        红光最先被水吃掉，蓝绿光扛得久；距离越远、水越浑，剩下越少。
+      </Text>
+    </Box>
+
+    <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'center', marginTop: 24 }}>
+      <Image src="assets/s2_case.png" style={{ width: 1152, height: 319 }} />
+    </Box>
+
+    <Box style={{ flex: 1 }} />
+    <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+      <Text style={{ fontSize: 15, color: '#5F7076', lineHeight: 1.5 }}>
+        成像公式 U = I × T + B ×（1 − T），T = N^d；N 取论文 Table 1 的 10 类水体数值，d 为 NYU-v2 深度图。
+      </Text>
+      <Text style={{ fontSize: 14, color: '#5F7076' }}>02 / 11</Text>
+    </Box>
+  </Box>
+</Slide>

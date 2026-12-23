@@ -1,0 +1,22 @@
+<Slide
+  notes={`我一开始怀疑是数据。第一版背景光取了常数、深度我自定，数据有的偏易、有的偏难。所以重做 v2：背景光每图每通道 0.8 到 1.0 随机，深度倍率用 RAW 列反推标定，对齐后只差 0.08 和 0.18 dB。八类增强 PSNR 还是整整齐齐高 4.5 到 6.3 dB。把模型增益单独拉出来看，增强减原始：（指图上两条线）论文从清水的 8.6 掉到浑水的 3.7；我的模型八类都在 9.2 到 10.2，几乎一条平线，均值差 4.3 dB。论文有些损耗没写出来，我做出来的是更强的版本。还能是别的吗？轮数排除：Type-7 第一轮就 18.5，超了论文最终值；深度加噪声，增益反而到 13.5。都排掉，只剩论文没公开的实现细节。`}
+  style={{ width: 1280, height: 720, padding: '56px 64px 52px 64px', backgroundColor: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', color: '#1F2A2E' }}
+>
+  <Box style={{ display: 'flex', flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Text style={{ fontSize: 14, color: '#5F7076', letterSpacing: 1.5 }}>复现 · 追因</Text>
+    <Text style={{ marginTop: 12, fontSize: 36, fontWeight: 700, lineHeight: 1.3 }}>
+      重造数据、对齐基线，偏差没走：是模型增益<span style={{ color: '#C25A2B' }}>高了约 4.3 dB</span>
+    </Text>
+
+    <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'center', marginTop: 26 }}>
+      <Image src="assets/s5_gain.png" style={{ width: 1152, height: 397 }} />
+    </Box>
+
+    <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginTop: 20 }}>
+      <Text style={{ fontSize: 15, lineHeight: 1.6, color: '#5F7076', width: 1040 }}>
+        v2 重建：背景光每图每通道 U(0.8, 1.0)，深度随机倍率 0.4–0.6。RAW 已对齐（Type-II 差 0.08、Type-7 差 0.18 dB），增强 PSNR 仍高 +4.5 ~ +6.3 dB；已排除训练轮数（第 1 轮 18.5 dB 已超论文终值）与深度噪声（增益 +13.5 dB）。
+      </Text>
+      <Text style={{ fontSize: 14, color: '#5F7076' }}>05 / 11</Text>
+    </Box>
+  </Box>
+</Slide>

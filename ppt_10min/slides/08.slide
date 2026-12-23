@@ -1,0 +1,111 @@
+<Slide
+  notes={`这页是逐模型明细。（指左侧表）越往浑水训的模型掉得越狠，Type-9 只有 11.04，比原图低 6.3 dB。（指右侧样本）UIQM 选优选了 Type-9 两百零四次，可修出来不是过曝发白就是发暗偏色，PSNR 只有 6 到 16；UCIQE 还把 Type-7、Type-9 排到参考图之上。好看度指标不能单独用。`}
+  style={{ width: 1280, height: 720, padding: '56px 64px 52px 64px', backgroundColor: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', color: '#1F2A2E' }}
+>
+  <Box style={{ display: 'flex', flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Text style={{ fontSize: 14, color: '#5F7076', letterSpacing: 1.5 }}>越界 02 · 真实图明细</Text>
+    <Text style={{ marginTop: 12, fontSize: 36, fontWeight: 700, lineHeight: 1.3 }}>
+      逐模型摊开：Type-9 只剩 <span style={{ color: '#C25A2B' }}>11.04 dB</span>，UIQM 选优却挑它 204 次
+    </Text>
+
+    <Box style={{ display: 'flex', flexDirection: 'row', gap: 44, marginTop: 14 }}>
+      <Box style={{ display: 'flex', flexDirection: 'column', width: 470 }}>
+        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', height: 24, paddingLeft: 8, borderBottom: '1px solid #DCE6E8' }}>
+          <Text style={{ width: 162, fontSize: 13, color: '#5F7076' }}>方法（keep 口径）</Text>
+          <Text style={{ width: 72, fontSize: 13, color: '#5F7076' }}>PSNR</Text>
+          <Text style={{ width: 72, fontSize: 13, color: '#5F7076' }}>SSIM</Text>
+          <Text style={{ width: 72, fontSize: 13, color: '#5F7076' }}>UIQM</Text>
+          <Text style={{ width: 72, fontSize: 13, color: '#5F7076' }}>UCIQE</Text>
+        </Box>
+        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', height: 29, paddingLeft: 8, borderBottom: '1px solid #EEF2F3' }}>
+          <Text style={{ width: 162, fontSize: 15, fontWeight: 700 }}>原始图 raw</Text>
+          <Text style={{ width: 72, fontSize: 15, fontWeight: 700 }}>17.36</Text>
+          <Text style={{ width: 72, fontSize: 15, fontWeight: 700 }}>0.774</Text>
+          <Text style={{ width: 72, fontSize: 15, fontWeight: 700 }}>2.353</Text>
+          <Text style={{ width: 72, fontSize: 15, fontWeight: 700 }}>0.622</Text>
+        </Box>
+        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', height: 29, paddingLeft: 8, borderBottom: '1px solid #EEF2F3' }}>
+          <Text style={{ width: 162, fontSize: 15, fontWeight: 700 }}>Type-I</Text>
+          <Text style={{ width: 72, fontSize: 15,  }}>16.31</Text>
+          <Text style={{ width: 72, fontSize: 15,  }}>0.743</Text>
+          <Text style={{ width: 72, fontSize: 15,  }}>2.142</Text>
+          <Text style={{ width: 72, fontSize: 15,  }}>0.622</Text>
+        </Box>
+        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', height: 29, paddingLeft: 8, borderBottom: '1px solid #EEF2F3' }}>
+          <Text style={{ width: 162, fontSize: 15, fontWeight: 700, color: '#1F6F7E' }}>Type-II</Text>
+          <Text style={{ width: 72, fontSize: 15, fontWeight: 700, color: '#1F6F7E' }}>16.59</Text>
+          <Text style={{ width: 72, fontSize: 15, fontWeight: 700, color: '#1F6F7E' }}>0.755</Text>
+          <Text style={{ width: 72, fontSize: 15, fontWeight: 700, color: '#1F6F7E' }}>2.217</Text>
+          <Text style={{ width: 72, fontSize: 15, fontWeight: 700, color: '#1F6F7E' }}>0.632</Text>
+        </Box>
+        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', height: 29, paddingLeft: 8, borderBottom: '1px solid #EEF2F3' }}>
+          <Text style={{ width: 162, fontSize: 15, fontWeight: 700 }}>Type-III</Text>
+          <Text style={{ width: 72, fontSize: 15,  }}>16.00</Text>
+          <Text style={{ width: 72, fontSize: 15,  }}>0.727</Text>
+          <Text style={{ width: 72, fontSize: 15,  }}>2.048</Text>
+          <Text style={{ width: 72, fontSize: 15,  }}>0.663</Text>
+        </Box>
+        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', height: 29, paddingLeft: 8, borderBottom: '1px solid #EEF2F3' }}>
+          <Text style={{ width: 162, fontSize: 15, fontWeight: 700 }}>Type-1</Text>
+          <Text style={{ width: 72, fontSize: 15,  }}>16.35</Text>
+          <Text style={{ width: 72, fontSize: 15,  }}>0.743</Text>
+          <Text style={{ width: 72, fontSize: 15,  }}>2.117</Text>
+          <Text style={{ width: 72, fontSize: 15,  }}>0.651</Text>
+        </Box>
+        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', height: 29, paddingLeft: 8, borderBottom: '1px solid #EEF2F3' }}>
+          <Text style={{ width: 162, fontSize: 15, fontWeight: 700 }}>Type-3</Text>
+          <Text style={{ width: 72, fontSize: 15,  }}>15.81</Text>
+          <Text style={{ width: 72, fontSize: 15,  }}>0.718</Text>
+          <Text style={{ width: 72, fontSize: 15,  }}>2.009</Text>
+          <Text style={{ width: 72, fontSize: 15,  }}>0.701</Text>
+        </Box>
+        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', height: 29, paddingLeft: 8, borderBottom: '1px solid #EEF2F3' }}>
+          <Text style={{ width: 162, fontSize: 15, fontWeight: 700 }}>Type-5</Text>
+          <Text style={{ width: 72, fontSize: 15,  }}>14.78</Text>
+          <Text style={{ width: 72, fontSize: 15,  }}>0.698</Text>
+          <Text style={{ width: 72, fontSize: 15,  }}>1.996</Text>
+          <Text style={{ width: 72, fontSize: 15,  }}>0.801</Text>
+        </Box>
+        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', height: 29, paddingLeft: 8, borderBottom: '1px solid #EEF2F3' }}>
+          <Text style={{ width: 162, fontSize: 15, fontWeight: 700 }}>Type-7</Text>
+          <Text style={{ width: 72, fontSize: 15, fontWeight: 700, color: '#C25A2B' }}>11.96</Text>
+          <Text style={{ width: 72, fontSize: 15,  }}>0.557</Text>
+          <Text style={{ width: 72, fontSize: 15,  }}>1.628</Text>
+          <Text style={{ width: 72, fontSize: 15,  }}>0.989</Text>
+        </Box>
+        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', height: 29, paddingLeft: 8, borderBottom: '1px solid #EEF2F3' }}>
+          <Text style={{ width: 162, fontSize: 15, fontWeight: 700 }}>Type-9</Text>
+          <Text style={{ width: 72, fontSize: 15, fontWeight: 700, color: '#C25A2B' }}>11.04</Text>
+          <Text style={{ width: 72, fontSize: 15,  }}>0.512</Text>
+          <Text style={{ width: 72, fontSize: 15,  }}>1.742</Text>
+          <Text style={{ width: 72, fontSize: 15,  }}>1.019</Text>
+        </Box>
+        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', height: 29, paddingLeft: 8, borderTop: '1px solid #DCE6E8', borderBottom: '1px solid #EEF2F3' }}>
+          <Text style={{ width: 162, fontSize: 15, fontWeight: 700 }}>UIQM 选优</Text>
+          <Text style={{ width: 72, fontSize: 15,  }}>16.18</Text>
+          <Text style={{ width: 72, fontSize: 15,  }}>0.754</Text>
+          <Text style={{ width: 72, fontSize: 15,  }}>2.384</Text>
+          <Text style={{ width: 72, fontSize: 15,  }}>0.702</Text>
+        </Box>
+        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', height: 29, paddingLeft: 8,  }}>
+          <Text style={{ width: 162, fontSize: 15, color: '#5F7076' }}>参考图 ref</Text>
+          <Text style={{ width: 72, fontSize: 15,  }}>—</Text>
+          <Text style={{ width: 72, fontSize: 15,  }}>—</Text>
+          <Text style={{ width: 72, fontSize: 15, fontWeight: 700, color: '#1F6F7E' }}>2.733</Text>
+          <Text style={{ width: 72, fontSize: 15,  }}>0.764</Text>
+        </Box>
+        <Text style={{ marginTop: 10, fontSize: 13.5, lineHeight: 1.55, color: '#5F7076' }}>
+          UCIQE 陷阱：Type-7 0.99、Type-9 1.02 高过参考图 0.76，图却是过饱和。UIQM 选优 890 次：Type-II 436、Type-9 204、Type-5 91、Type-I 85，其余合计 74。参考图是人工参考、非真值；875 原图与参考图几乎相同（42.44 dB）。
+        </Text>
+      </Box>
+      <Image src="assets/s8_cases.png" style={{ width: 600, height: 471 }} />
+    </Box>
+
+    <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', marginTop: 10 }}>
+      <Text style={{ fontSize: 15, lineHeight: 1.5, color: '#5F7076' }}>
+        出处：复现报告 4.8 表 4-9（keep 口径、原分辨率前向、零样本）；右侧样本 UIEB 654 / 875 / 815 为同口径重跑，指标与逐图表逐项核对。
+      </Text>
+      <Text style={{ fontSize: 14, color: '#5F7076' }}>08 / 11</Text>
+    </Box>
+  </Box>
+</Slide>

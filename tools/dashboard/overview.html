@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UWCNN 实验总览</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#fff; --line:#e4e7ec; --ink:#1c2024; --muted:#6b7280;
+    --blue:#2563eb; --orange:#c2410c; --green:#15803d; --amber:#b45309; --grey:#9aa1ab;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);font-size:13.5px;line-height:1.5;
+    font-family:-apple-system,"Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+    padding:18px 22px 36px;
+  }
+  .wrap{max-width:1160px;margin:0 auto}
+  header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  h1{font-size:19px;margin:0;font-weight:650}
+  .sub{color:var(--muted);font-size:12px}
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;
+    font-size:12px;font-weight:600;margin-left:auto;border:1px solid transparent;
+  }
+  .pill.busy{background:#e8f2ff;color:#1d4ed8;border-color:#c7ddfb}
+  .pill.idle{background:#f3f4f6;color:var(--muted);border-color:var(--line)}
+  .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+  .pill.busy .dot{animation:pulse 1.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+  section{margin-top:14px}
+  h2{font-size:13.5px;margin:0 0 10px;font-weight:650;display:flex;align-items:center;gap:8px}
+  h2 .hint{font-weight:400;font-size:11.5px;color:var(--muted)}
+
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .kpi .k{font-size:11.5px;color:var(--muted)}
+  .kpi .v{font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;margin-top:1px}
+  .kpi .v small{font-size:11.5px;font-weight:500;color:var(--muted);margin-left:2px}
+  .mini{height:4px;border-radius:999px;background:#eceff3;margin-top:7px;overflow:hidden}
+  .mini>i{display:block;height:100%;width:0;background:var(--blue);transition:width .4s}
+
+  .datagrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:8px}
+  .dcell{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fcfcfd}
+  .dcell.done{background:#f5fbf7;border-color:#cfe9d8}
+  .dcell.part{background:#fffaf2;border-color:#f2dfc4}
+  .dhead{display:flex;align-items:baseline;gap:6px}
+  .dtype{font-weight:650;font-size:13px}
+  .dstat{font-size:11px;color:var(--muted);margin-left:auto}
+  .dnum{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:3px}
+  .dnum b{color:var(--ink);font-weight:600}
+
+  table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+  th{text-align:right;color:var(--muted);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+  th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+  td{text-align:right;padding:6px 8px;border-bottom:1px solid #f2f4f7}
+  tr.done td:first-child{color:var(--green)}
+  tr.active{background:#f7faff}
+  tr.best td{font-weight:650}
+  .tag{font-family:Consolas,"Cascadia Mono",monospace;font-size:11.5px}
+  .st{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600}
+  .st.run{color:var(--blue)} .st.done{color:var(--green)}
+  .st.stop{color:var(--amber)} .st.wait{color:var(--grey)}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .empty{color:var(--muted);font-size:12px;padding:14px 0;text-align:center}
+  footer{margin-top:16px;color:var(--muted);font-size:11.5px;display:flex;gap:18px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>UWCNN 实验总览</h1>
+    <span class="sub" id="clock">等待数据…</span>
+    <span class="pill idle" id="pill"><span class="dot"></span><span id="pillText">连接中</span></span>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi"><div class="k">GPU 利用率</div><div class="v" id="gUtil">—<small>%</small></div><div class="mini"><i id="gUtilBar"></i></div></div>
+    <div class="kpi"><div class="k">显存占用</div><div class="v" id="gMem">—</div><div class="mini"><i id="gMemBar"></i></div></div>
+    <div class="kpi"><div class="k">GPU 温度</div><div class="v" id="gTemp">—<small>℃</small></div></div>
+    <div class="kpi"><div class="k">数据完成</div><div class="v" id="dDone">—<small>/10 类</small></div></div>
+    <div class="kpi"><div class="k">已训模型</div><div class="v" id="mDone">—<small>个</small></div></div>
+    <div class="kpi"><div class="k">D 盘剩余</div><div class="v" id="disk">—<small>GB</small></div></div>
+  </div>
+
+  <section class="card">
+    <h2>数据生成 <span class="hint">每类目标 5000 训练 + 2495 验证</span></h2>
+    <div class="datagrid" id="datagrid"><div class="empty">等待扫描…</div></div>
+  </section>
+
+  <section class="card">
+    <h2>训练矩阵 <span class="hint">自动发现新实验（扫 logs 下全部 *_progress.json）；点运行名打开该次实时看板</span></h2>
+    <table>
+      <thead><tr><th>运行</th><th>水体</th><th>消融</th><th>状态</th><th>进度</th><th>最佳 val</th><th>每轮</th><th>更新时间</th></tr></thead>
+      <tbody id="runsBody"><tr><td colspan="8" class="empty">等待数据…</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>评估结果 <span class="hint">直接读 Runs\results 下的逐图指标 CSV 现算</span></h2>
+    <table>
+      <thead><tr><th>组</th><th>张数</th><th>PSNR</th><th>SSIM</th><th>原始图 PSNR</th><th>ΔPSNR</th><th>ΔSSIM</th></tr></thead>
+      <tbody id="resBody"><tr><td colspan="7" class="empty">还没有评估结果</td></tr></tbody>
+    </table>
+  </section>
+
+  <footer>
+    <span id="stamp">—</span>
+    <span>状态源 status.json（每 2 秒） · 指标源 metrics_*.csv（每 20 秒）</span>
+  </footer>
+</div>
+
+<script>
+const TYPES = ['I','IA','IB','II','III','1','3','5','7','9'];
+const ABL = ['none','no_residual','no_dense','no_ssim'];
+const ABL_LABEL = {none:'—', no_residual:'去残差', no_dense:'去稠密拼接', no_ssim:'去 SSIM 损失'};
+const $ = id => document.getElementById(id);
+const fx = (v,d=5) => (v==null||!isFinite(v)) ? '—' : Number(v).toFixed(d);
+
+let lastStatus = null;
+let resultsCache = [];
+
+function setPill(busy, text){
+  const p = $('pill');
+  p.className = 'pill ' + (busy ? 'busy' : 'idle');
+  $('pillText').textContent = text;
+}
+
+function renderKpis(s){
+  const g = s.gpu, ds = s.datasets || {};
+  if (g){
+    $('gUtil').innerHTML = Math.round(g.util) + '<small>%</small>';
+    $('gUtilBar').style.width = Math.min(100, g.util) + '%';
+    const pct = g.mem_total ? g.mem_used / g.mem_total * 100 : 0;
+    $('gMem').innerHTML = (g.mem_used/1024).toFixed(1) + '<small>/' + (g.mem_total/1024).toFixed(0) + ' GB</small>';
+    $('gMemBar').style.width = pct + '%';
+    $('gTemp').innerHTML = Math.round(g.temp) + '<small>℃</small>';
+  } else {
+    $('gUtil').textContent = '—'; $('gMem').textContent = '—'; $('gTemp').textContent = '—';
+  }
+  const done = TYPES.filter(t => ds[t] && ds[t].done).length;
+  $('dDone').innerHTML = done + '<small>/10 类</small>';
+  $('mDone').innerHTML = (s.ckpts || []).length + '<small>个</small>';
+  $('disk').innerHTML = s.disk_free_gb + '<small>GB</small>';
+}
+
+function renderData(s){
+  const ds = s.datasets || {};
+  $('datagrid').innerHTML = TYPES.map(t => {
+    const d = ds[t] || {train:0,val:0,target_train:5000,target_val:2495,done:false};
+    const pct = Math.min(100, d.train / d.target_train * 100);
+    const cls = d.done ? 'done' : (d.train > 0 ? 'part' : '');
+    const stat = d.done ? '完成' : (d.train > 0 ? '生成中' : '未开始');
+    return `<div class="dcell ${cls}">
+      <div class="dhead"><span class="dtype">Type-${t}</span><span class="dstat">${stat}</span></div>
+      <div class="dnum"><b>${d.train}</b>/${d.target_train} 训练 · <b>${d.val}</b>/${d.target_val} 验证</div>
+      <div class="mini"><i style="width:${pct}%"></i></div>
+    </div>`;
+  }).join('');
+}
+
+function expectedTags(){
+  const out = [];
+  for (const t of TYPES){
+    if (t === 'I'){ for (const a of ABL) out.push(`type_I${a==='none'?'':'_'+a}`); }
+    else out.push(`type_${t}`);
+  }
+  return out;
+}
+
+function allTags(s){
+  const base = expectedTags();
+  const known = new Set(base);
+  const seen = new Set();
+  const extra = [];
+  for (const r of (s.runs || [])){
+    const t = r.tag;
+    if (!t || known.has(t) || seen.has(t)) continue;
+    seen.add(t); extra.push(t);
+  }
+  const start = t => ((s.runs || []).find(r => r.tag === t) || {}).started_at || '';
+  extra.sort((a, b) => start(a) < start(b) ? -1 : start(a) > start(b) ? 1 : 0);
+  return base.concat(extra);
+}
+
+function renderRuns(s){
+  const byTag = {};
+  for (const r of (s.runs || [])) if (r.tag) byTag[r.tag] = r;
+
+  let active = 0;
+  const rows = allTags(s).map(tag => {
+    const r = byTag[tag];
+    if (!r) return `<tr><td class="tag">${tag}</td><td>${tag.split('_')[1]}</td><td>${ABL_LABEL['none']}</td>
+      <td><span class="st wait"><span class="dot"></span>待跑</span></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>`;
+    const alive = r.alive && r.status !== 'done';
+    if (alive) active++;
+    const st = r.status === 'done' ? ['done','完成'] : (alive ? ['run','训练中'] : ['stop','已停止']);
+    const ab = ABL_LABEL[r.ablation] || '—';
+    const h = r.history || [];
+    const cur = h[h.length - 1];
+    return `<tr class="${alive ? 'active' : ''} ${r.status==='done' ? 'done' : ''}">
+      <td><a href="dashboard.html?run=${tag}" class="tag" title="打开该次训练的实时看板">${tag}</a></td>
+      <td>${r.water_type || tag.split('_')[1]}</td>
+      <td>${ab}</td>
+      <td><span class="st ${st[0]}"><span class="dot"></span>${st[1]}</span></td>
+      <td>${r.epoch_done || 0} / ${r.total_epochs || 20}</td>
+      <td>${fx(r.best_val)}</td>
+      <td>${fx(r.sec_per_epoch,1)}s</td>
+      <td>${r.updated_at ? r.updated_at.slice(11) : '—'}</td>
+    </tr>`;
+  });
+
+  $('runsBody').innerHTML = rows.join('');
+  setPill(active > 0, active > 0 ? `运行中 · ${active} 个任务` : '空闲');
+}
+
+function sum(a){ return a.reduce((x,y)=>x+y,0); }
+function mean(a){ return a.length ? sum(a)/a.length : NaN; }
+function std(a){ const m = mean(a); return a.length ? Math.sqrt(mean(a.map(v=>(v-m)**2))) : NaN; }
+
+async function loadResults(files){
+  const out = [];
+  for (const f of files){
+    try{
+      const r = await fetch(f.file + '?t=' + Date.now(), {cache:'no-store'});
+      if (!r.ok) continue;
+      const txt = (await r.text()).trim().split('\n');
+      if (txt.length < 2) continue;
+      const head = txt[0].split(',').map(s=>s.trim());
+      const idx = k => head.indexOf(k);
+      const cols = {psnr_out:[],ssim_out:[],psnr_in:[],ssim_in:[]};
+      for (let i=1;i<txt.length;i++){
+        const p = txt[i].split(',');
+        for (const k in cols){ const j = idx(k); if (j>=0) cols[k].push(parseFloat(p[j])); }
+      }
+      out.push({
+        file:f.file, n:cols.psnr_out.length,
+        psnr:mean(cols.psnr_out), ssim:mean(cols.ssim_out),
+        psnr_in:mean(cols.psnr_in), ssim_in:mean(cols.ssim_in),
+      });
+    }catch(e){}
+  }
+  return out;
+}
+
+function renderResults(){
+  if (!resultsCache.length){
+    $('resBody').innerHTML = '<tr><td colspan="7" class="empty">还没有评估结果</td></tr>';
+    return;
+  }
+  const best = Math.max(...resultsCache.map(r=>r.psnr));
+  $('resBody').innerHTML = resultsCache.map(r => {
+    const name = r.file.replace(/^metrics_/,'').replace(/\.csv$/,'');
+    return `<tr class="${Math.abs(r.psnr-best)<1e-9 ? 'best' : ''}">
+      <td class="tag">${name}</td>
+      <td>${r.n}</td>
+      <td>${fx(r.psnr,3)}</td>
+      <td>${fx(r.ssim,4)}</td>
+      <td>${fx(r.psnr_in,3)}</td>
+      <td>${fx(r.psnr-r.psnr_in,3)}</td>
+      <td>${fx(r.ssim-r.ssim_in,4)}</td>
+    </tr>`;
+  }).join('');
+}
+
+async function pollStatus(){
+  try{
+    const r = await fetch('status.json?t=' + Date.now(), {cache:'no-store'});
+    if (!r.ok) throw 0;
+    const s = await r.json();
+    lastStatus = s;
+    $('clock').textContent = '状态更新 ' + s.updated_at;
+    $('stamp').textContent = '最后刷新 ' + new Date().toLocaleTimeString('zh-CN');
+    renderKpis(s);
+    renderData(s);
+    renderRuns(s);
+    return s;
+  }catch(e){
+    setPill(false, '无状态数据');
+    return null;
+  }
+}
+
+async function pollResults(){
+  const s = lastStatus || await pollStatus();
+  if (!s || !s.results) return;
+  const key = s.results.map(r=>r.file).join('|');
+  if (key === resultsCache.key) return;
+  resultsCache = await loadResults(s.results);
+  resultsCache.key = key;
+  renderResults();
+}
+
+pollStatus().then(pollResults);
+setInterval(async () => { await pollStatus(); }, 2000);
+setInterval(pollResults, 20000);
+</script>
+</body>
+</html>

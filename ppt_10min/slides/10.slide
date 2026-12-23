@@ -1,0 +1,64 @@
+<Slide
+  notes={`能说的是：合成数据里同类水体增强成立，排序和消融方向可信；先粗判清、中、浑再选模型也能用。不能说的是：真实图零样本不行，清晰图会过增强，绝对值也别跟论文逐格比。一句话：模型本身没问题，只是还没在真实图上验证过。往下怎么走，看最后一页。`}
+  style={{ width: 1280, height: 720, padding: '56px 64px 52px 64px', backgroundColor: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', color: '#1F2A2E' }}
+>
+  <Box style={{ display: 'flex', flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Text style={{ fontSize: 14, color: '#5F7076', letterSpacing: 1.5 }}>收束</Text>
+    <Text style={{ marginTop: 12, fontSize: 36, fontWeight: 700, lineHeight: 1.3 }}>
+      现在能说什么：它只在合成分布里成立；下一步补真实数据
+    </Text>
+
+    <Box style={{ display: 'flex', flexDirection: 'row', gap: 56, marginTop: 22 }}>
+      <Box style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
+        <Text style={{ fontSize: 15, fontWeight: 700, color: '#1F6F7E', letterSpacing: 1.5 }}>现在能说</Text>
+        <Text style={{ marginTop: 16, fontSize: 21, fontWeight: 700, lineHeight: 1.4 }}>同类合成水体上，增强成立</Text>
+        <Text style={{ marginTop: 4, fontSize: 16.5, lineHeight: 1.55, color: '#5F7076' }}>排序 8/8、消融方向 3/3；八类 PSNR 22.2–31.7 dB</Text>
+        <Text style={{ marginTop: 18, fontSize: 21, fontWeight: 700, lineHeight: 1.4 }}>先粗判清 / 中 / 浑，再选模型</Text>
+        <Text style={{ marginTop: 4, fontSize: 16.5, lineHeight: 1.55, color: '#5F7076' }}>相邻水体互换只掉 0.3 dB 以内；不知道类型时宁可偏清</Text>
+        <Text style={{ marginTop: 18, fontSize: 21, fontWeight: 700, lineHeight: 1.4 }}>同口径内部比较可信</Text>
+        <Text style={{ marginTop: 4, fontSize: 16.5, lineHeight: 1.55, color: '#5F7076' }}>增益、方向、排序稳定；绝对值不与论文逐格比</Text>
+      </Box>
+      <Box style={{ display: 'flex', flexDirection: 'column', flex: 1, borderLeft: '1px solid #DCE6E8', paddingLeft: 56 }}>
+        <Text style={{ fontSize: 15, fontWeight: 700, color: '#C25A2B', letterSpacing: 1.5 }}>现在不能说</Text>
+        <Text style={{ marginTop: 16, fontSize: 21, fontWeight: 700, lineHeight: 1.4 }}>真实图零样本</Text>
+        <Text style={{ marginTop: 4, fontSize: 16.5, lineHeight: 1.55, color: '#5F7076' }}>UIEB 890 对：8 个模型的 PSNR / SSIM / UIQM 均值全部低于原图</Text>
+        <Text style={{ marginTop: 18, fontSize: 21, fontWeight: 700, lineHeight: 1.4 }}>清晰图直接修</Text>
+        <Text style={{ marginTop: 4, fontSize: 16.5, lineHeight: 1.55, color: '#5F7076' }}>输入 ≥ 25 dB 时 20.3% 负增益，越清楚越容易帮倒忙</Text>
+        <Text style={{ marginTop: 18, fontSize: 21, fontWeight: 700, lineHeight: 1.4 }}>跟论文逐格对齐绝对数值</Text>
+        <Text style={{ marginTop: 4, fontSize: 16.5, lineHeight: 1.55, color: '#5F7076' }}>模型增益高约 4.3 dB；SSIM 口径不同，只能同口径内比</Text>
+      </Box>
+    </Box>
+
+    <Text style={{ marginTop: 26, fontSize: 15, fontWeight: 700, color: '#5F7076', letterSpacing: 1.5 }}>下一步，按优先级</Text>
+    <Box style={{ display: 'flex', flexDirection: 'row', gap: 32, marginTop: 10 }}>
+      <Box style={{ display: 'flex', flexDirection: 'column', flex: 1, borderTop: '1px solid #DCE6E8', paddingTop: 12 }}>
+        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'baseline', gap: 10 }}>
+          <Text style={{ fontSize: 22, fontWeight: 700, color: '#1F6F7E' }}>01</Text>
+          <Text style={{ fontSize: 19, fontWeight: 700 }}>真实数据微调 / 域适应</Text>
+        </Box>
+        <Text style={{ marginTop: 6, fontSize: 16, lineHeight: 1.5, color: '#5F7076' }}>UIEB 或 LSUI 补课，先把零样本这关过了</Text>
+      </Box>
+      <Box style={{ display: 'flex', flexDirection: 'column', flex: 1, borderTop: '1px solid #DCE6E8', paddingTop: 12 }}>
+        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'baseline', gap: 10 }}>
+          <Text style={{ fontSize: 22, fontWeight: 700, color: '#1F6F7E' }}>02</Text>
+          <Text style={{ fontSize: 19, fontWeight: 700 }}>残差门控 + 近清晰样本</Text>
+        </Box>
+        <Text style={{ marginTop: 6, fontSize: 16, lineHeight: 1.5, color: '#5F7076' }}>不需要修时就不改，压下清晰图上的负增益</Text>
+      </Box>
+      <Box style={{ display: 'flex', flexDirection: 'column', flex: 1, borderTop: '1px solid #DCE6E8', paddingTop: 12 }}>
+        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'baseline', gap: 10 }}>
+          <Text style={{ fontSize: 22, fontWeight: 700, color: '#1F6F7E' }}>03</Text>
+          <Text style={{ fontSize: 19, fontWeight: 700 }}>先判类型，再选模型</Text>
+        </Box>
+        <Text style={{ marginTop: 6, fontSize: 16, lineHeight: 1.5, color: '#5F7076' }}>粗判清 / 中 / 浑；不知道时宁可挑偏清的</Text>
+      </Box>
+    </Box>
+
+    <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: '#EEF5F5', padding: '13px 24px', borderRadius: 6, marginTop: 18 }}>
+      <Text style={{ fontSize: 20, fontWeight: 700, lineHeight: 1.5, color: '#1F2A2E' }}>
+        模型本身没问题，只是<span style={{ color: '#C25A2B' }}>还没在真实图上验证过</span>。
+      </Text>
+      <Text style={{ fontSize: 14, color: '#5F7076' }}>10 / 11</Text>
+    </Box>
+  </Box>
+</Slide>

@@ -1,0 +1,51 @@
+<Slide
+  notes={`整条链路是我自己搭的：合成 10 类水体，每类 5000 训练加 2495 验证，共 15.1 GB；网络是 10 层 3×3 卷积、每层 16 个核，三万九千多个参数；4070 上每个模型训 20 轮，约 17 分钟。评估每类 2495 张，对照 Table 2；消融在 Type-III 上做了四组。主实验之外还做了三个越界测试。`}
+  style={{ width: 1280, height: 720, padding: '56px 64px 52px 64px', backgroundColor: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', color: '#1F2A2E' }}
+>
+  <Box style={{ display: 'flex', flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Text style={{ fontSize: 14, color: '#5F7076', letterSpacing: 1.5 }}>复现 · 五步</Text>
+    <Text style={{ marginTop: 12, fontSize: 36, fontWeight: 700, lineHeight: 1.3 }}>我的五步：10 类水体、10 个模型，一个模型 17 分钟</Text>
+
+    <Box style={{ display: 'flex', flexDirection: 'row', gap: 26, marginTop: 56 }}>
+      <Box style={{ display: 'flex', flexDirection: 'column', flex: 1, borderTop: '2px solid #1F6F7E', paddingTop: 20 }}>
+        <Text style={{ fontSize: 16, color: '#5F7076', letterSpacing: 0.5 }}>01　造数据</Text>
+        <Text style={{ marginTop: 30, fontSize: 58, fontWeight: 700, lineHeight: 1.1, color: '#1F2A2E' }}>15.1 GB</Text>
+        <Text style={{ marginTop: 18, fontSize: 19, lineHeight: 1.65, color: '#41555B' }}>NYU-v2 深度 + 成像公式；每类 5000 训练、2495 验证</Text>
+      </Box>
+      <Box style={{ display: 'flex', flexDirection: 'column', flex: 1, borderTop: '2px solid #1F6F7E', paddingTop: 20 }}>
+        <Text style={{ fontSize: 16, color: '#5F7076', letterSpacing: 0.5 }}>02　搭网络</Text>
+        <Text style={{ marginTop: 30, fontSize: 58, fontWeight: 700, lineHeight: 1.1, color: '#1F2A2E' }}>39,972</Text>
+        <Text style={{ marginTop: 18, fontSize: 19, lineHeight: 1.65, color: '#41555B' }}>10 层 3×3 卷积，每层 16 个核；无池化，输出残差</Text>
+      </Box>
+      <Box style={{ display: 'flex', flexDirection: 'column', flex: 1, borderTop: '2px solid #1F6F7E', paddingTop: 20 }}>
+        <Text style={{ fontSize: 16, color: '#5F7076', letterSpacing: 0.5 }}>03　训练</Text>
+        <Text style={{ marginTop: 30, fontSize: 58, fontWeight: 700, lineHeight: 1.1, color: '#1F2A2E' }}>17 分钟</Text>
+        <Text style={{ marginTop: 18, fontSize: 19, lineHeight: 1.65, color: '#41555B' }}>单卡 RTX 4070，20 轮；10 类水体各训一个模型</Text>
+      </Box>
+      <Box style={{ display: 'flex', flexDirection: 'column', flex: 1, borderTop: '2px solid #1F6F7E', paddingTop: 20 }}>
+        <Text style={{ fontSize: 16, color: '#5F7076', letterSpacing: 0.5 }}>04　评估</Text>
+        <Text style={{ marginTop: 30, fontSize: 58, fontWeight: 700, lineHeight: 1.1, color: '#1F2A2E' }}>8 × 2495</Text>
+        <Text style={{ marginTop: 18, fontSize: 19, lineHeight: 1.65, color: '#41555B' }}>逐类 PSNR / SSIM，对照论文 Table 2 的八类</Text>
+      </Box>
+      <Box style={{ display: 'flex', flexDirection: 'column', flex: 1, borderTop: '2px solid #1F6F7E', paddingTop: 20 }}>
+        <Text style={{ fontSize: 16, color: '#5F7076', letterSpacing: 0.5 }}>05　消融</Text>
+        <Text style={{ marginTop: 30, fontSize: 58, fontWeight: 700, lineHeight: 1.1, color: '#1F2A2E' }}>4 组</Text>
+        <Text style={{ marginTop: 18, fontSize: 19, lineHeight: 1.65, color: '#41555B' }}>Type-III：完整 / 去残差 / 去稠密拼接 / 去 SSIM</Text>
+      </Box>
+    </Box>
+
+    <Box style={{ flex: 1 }} />
+    <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', backgroundColor: '#EEF5F5', padding: '22px 26px', borderRadius: 6, marginBottom: 26 }}>
+      <Text style={{ fontSize: 20, lineHeight: 1.5, color: '#1F2A2E' }}>
+        另做三组越界测试：<span style={{ fontWeight: 700 }}>换水体</span>（8×8 交叉矩阵）· <span style={{ fontWeight: 700 }}>换真实图</span>（UIEB 890 对）· <span style={{ fontWeight: 700 }}>换清晰图</span>（19,960 张逐图统计）
+      </Text>
+    </Box>
+
+    <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+      <Text style={{ fontSize: 15, color: '#5F7076', lineHeight: 1.5 }}>
+        环境：RTX 4070 单卡 · Python 3.11 · PyTorch 2.14　｜　超参照论文：Adam lr 2e-4 · batch 16 · 20 epoch · 输入 310×230
+      </Text>
+      <Text style={{ fontSize: 14, color: '#5F7076' }}>03 / 11</Text>
+    </Box>
+  </Box>
+</Slide>

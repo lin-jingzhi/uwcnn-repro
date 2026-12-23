@@ -1,0 +1,4 @@
+NYU-v2: 1449 张, images=(1449, 3, 640, 480), depths=(1449, 640, 480)
+[v2 7] train=5000 val=2495 用时 136s -> D:\DevEnv\Datasets\synthetic_v2\7
+NYU-v2: 1449 张, images=(1449, 3, 640, 480), depths=(1449, 640, 480)
+[v2 9] train=5000 val=2495 用时 139s -> D:\DevEnv\Datasets\synthetic_v2\9

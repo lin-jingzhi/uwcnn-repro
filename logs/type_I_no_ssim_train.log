@@ -1,0 +1,28 @@
+device: cuda  NVIDIA GeForce RTX 4070
+消融项: no_ssim  参数量: 39972
+损失: MSE only
+加载数据: D:\DevEnv\Datasets\synthetic\I  (preload=True)
+训练 5000 张, 验证 2495 张, bs=16, lr=0.0002, epochs=20
+--------------------------------------------------------------
+epoch 001/20  train=0.00574  val=0.00438  *  43.9s
+epoch 002/20  train=0.00343  val=0.00364  *  43.5s
+epoch 003/20  train=0.00311  val=0.00346  *  43.6s
+epoch 004/20  train=0.00291  val=0.00343  *  43.6s
+epoch 005/20  train=0.00284  val=0.00352     43.5s
+epoch 006/20  train=0.00270  val=0.00345     43.5s
+epoch 007/20  train=0.00259  val=0.00327  *  43.5s
+epoch 008/20  train=0.00245  val=0.00310  *  43.5s
+epoch 009/20  train=0.00243  val=0.00289  *  43.5s
+epoch 010/20  train=0.00233  val=0.00297     43.5s
+epoch 011/20  train=0.00224  val=0.00271  *  43.6s
+epoch 012/20  train=0.00221  val=0.00324     43.5s
+epoch 013/20  train=0.00215  val=0.00244  *  43.5s
+epoch 014/20  train=0.00209  val=0.00246     43.5s
+epoch 015/20  train=0.00209  val=0.00271     43.5s
+epoch 016/20  train=0.00200  val=0.00240  *  43.6s
+epoch 017/20  train=0.00202  val=0.00230  *  43.6s
+epoch 018/20  train=0.00193  val=0.00234     43.5s
+epoch 019/20  train=0.00202  val=0.00229  *  43.4s
+epoch 020/20  train=0.00181  val=0.00258     43.4s
+训练结束，最佳验证 loss: 0.002295
+权重: D:\DevEnv\Runs\checkpoints\type_I_no_ssim\best.pth

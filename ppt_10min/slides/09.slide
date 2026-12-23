@@ -1,0 +1,38 @@
+<Slide
+  notes={`第三个问题：如果图本来就清楚呢？八类验证集 19,960 张逐张算，增强比原图低的 168 张，占 0.84%。但集中：输入低于 20 dB 的 15,545 张里只有 8 张；不低于 25 dB 的 404 张里 82 张，20.3%。图越清楚，越容易帮倒忙。（指右侧对比图）右边是 Type-I 的 00816，输入 33.06 dB，修完 28.56，床单从淡粉变艳粉。机制跟错配一样：残差强度基本固定，不看这张图缺不缺修。`}
+  style={{ width: 1280, height: 720, padding: '56px 64px 52px 64px', backgroundColor: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', color: '#1F2A2E' }}
+>
+  <Box style={{ display: 'flex', flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Text style={{ fontSize: 14, color: '#5F7076', letterSpacing: 1.5 }}>越界 03 · 换清晰图</Text>
+    <Text style={{ marginTop: 12, fontSize: 36, fontWeight: 700, lineHeight: 1.3 }}>
+      如果图本来就清楚：<span style={{ color: '#1F6F7E' }}>0.84%</span> 的图被<span style={{ color: '#C25A2B' }}>越修越糟</span>，越清楚越容易
+    </Text>
+
+    <Box style={{ display: 'flex', flexDirection: 'row', gap: 54, marginTop: 18 }}>
+      <Image src="assets/s8_bins.png" style={{ width: 600, height: 333 }} />
+      <Box style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
+        <Image src="assets/s8_case.png" style={{ width: 440, height: 190 }} />
+        <Text style={{ marginTop: 14, fontSize: 21, fontWeight: 700, lineHeight: 1.4, color: '#1F2A2E' }}>
+          Type-I 00816：轻退化，过增强
+        </Text>
+        <Text style={{ marginTop: 6, fontSize: 16.5, lineHeight: 1.6, color: '#41555B' }}>
+          输入已经是 33.06 dB，修完掉到 28.56 dB（−4.50）；床单从淡粉变艳粉、墙面偏紫。模型仍按去浑水的套路加对比度、加饱和。
+        </Text>
+      </Box>
+    </Box>
+
+    <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 26, backgroundColor: '#EEF5F5', padding: '20px 26px', borderRadius: 6, marginTop: 22 }}>
+      <Text style={{ fontSize: 36, fontWeight: 700, lineHeight: 1.2, color: '#1F6F7E', whiteSpace: 'nowrap' }}>168 / 19,960</Text>
+      <Text style={{ fontSize: 18, lineHeight: 1.6, color: '#1F2A2E' }}>
+        张负增益（0.84%）。输入 PSNR &lt; 20 dB 的 15,545 张里只有 8 张；输入 ≥ 25 dB 的 404 张里 82 张，占 <span style={{ fontWeight: 700, color: '#C25A2B' }}>20.3%</span>。
+      </Text>
+    </Box>
+
+    <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', marginTop: 16 }}>
+      <Text style={{ fontSize: 15, lineHeight: 1.5, color: '#5F7076' }}>
+        逐图统计：8 类验证集共 19,960 张，增强 PSNR 低于输入 PSNR 记为负增益；机制与四类案例见报告 4.9。
+      </Text>
+      <Text style={{ fontSize: 14, color: '#5F7076' }}>09 / 11</Text>
+    </Box>
+  </Box>
+</Slide>

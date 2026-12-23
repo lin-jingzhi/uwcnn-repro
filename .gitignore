@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.ipynb_checkpoints/
+
+# 训练产物（权重、日志、曲线，体积大，不进仓库）
+runs/
+weights/
+*.pth
+*.pt
+*.ckpt
+*.onnx
+
+# 编辑器
+.vscode/
+.idea/
+
+# 数据集不放这里（在 D:\DevEnv\Datasets），避免误提交
+# 注意：data/ 目录里放的是代码(jerlov.py/dataset.py)，要进仓库；
+# 只忽略常见数据文件类型，不忽略整个 data/ 目录。
+datasets/
+*.mat
+*.npy
+*.npz
+*.h5
+*.hdf5
+
+# 论文原文 PDF（版权文件 + 二进制体积，不进仓库）
+papers/
+
+# 工具缓存与临时文件
+.cache/
+.slidep/
+_tmp/
+*.tmp
+
+# 汇报成品只保留在 docs/，源工程里的构建产物不入库
+ppt_10min/*.pptx
